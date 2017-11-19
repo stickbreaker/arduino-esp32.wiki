@@ -9,3 +9,17 @@ Through trial and error some truths have been discovered about the ESP32 v1 chip
     * SCL clock stretching must not exceed approximately 2**20 CPU clock cycles (about 12ms)
     * Ownership of the bus cannot be forced.  This means that if the SM thinks it has lost an Arbitration it will not generate SCL pulses until it sees a STOP. If the Arbitration Loss was due to a unservices END command it will never release BUS Busy error.
     * The SM enforces SCL TimeOuts. If the SCL signal is held low for longer than the programmed timeout, the SM will latchup into a state where the only recovery method is to reinit the hardware. The only proven recovery from this state is by Totally releasing the peripheral then re-attaching and reloading all configurations. 
+
+Preliminary, not completely verified, still guessing!
+
+* The SM is semi-promiscuous, It monitors the I2C bus and triggers its interrupts as if the transactions were directed at it.
+    * When configured as master ctrl.mode=1
+    * Specifically, the 0x80 Interrupt (int_raw.trans_complete) what I call STOP interrupt
+    * Specifically, the 0x40 interrupt (master_tran_comp) is issued for every byte that traverses the bus.
+    * The status_reg.rx_fifo_cnt is increment for each of these bytes, up to 0x20
+    * The fifo_st.rx_fifo_end_addr increment for each byte(Address and Data) and loops
+    * When configured as Not Master (slave) ctr.ms_mode=0, interrupts not related to this slave will fire
+        * any ACK error will be reflected 0x400 (int_raw.ack_error) event
+        * the 0x80 Interrupt (int_raw.trans_complete) what I call STOP interrupt
+        * 
+    * When configured as not Master (slave) with slave.addr = 0 will respond to all data on bus
