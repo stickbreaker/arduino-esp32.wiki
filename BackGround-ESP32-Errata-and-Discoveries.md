@@ -5,10 +5,14 @@ Through trial and error some truths have been discovered about the ESP32 v1 chip
 
 * The I2C StateMachine(SM) is unforgiving.
 * The SM enforces the I2C protocol rules.
-    * All transactions must begin with a START and end with END.  No exceptions.
+    * All transactions must begin with a START and end with STOP.  No exceptions.
     * SCL clock stretching must not exceed approximately 2**20 CPU clock cycles (about 12ms)
-    * Ownership of the bus cannot be forced.  This means that if the SM thinks it has lost an Arbitration it will not generate SCL pulses until it sees a STOP. If the Arbitration Loss was due to a unservices END command it will never release BUS Busy error.
+    * Ownership of the bus cannot be forced.  This means that if the SM thinks it has lost an Arbitration it will not generate SCL pulses until it sees a STOP. If the Arbitration Loss was due to a unserviced END command it will never release BUS Busy error.
     * The SM enforces SCL TimeOuts. If the SCL signal is held low for longer than the programmed timeout, the SM will latchup into a state where the only recovery method is to reinit the hardware. The only proven recovery from this state is by Totally releasing the peripheral then re-attaching and reloading all configurations. 
+    * The SM monitors the i2c bus, It will generate state interrupts based on this monitoring.
+        * The TimeOut interrupt will trigger repeatedly if another master mal-forms an I2C transaction.  A low going SDA while SCL will be interpreted as a Start, if Timeout clock ticks happen without a SCL pulse, TimeOut is issued.  
+        * the master_trans (0x40) will be generated every 9 clock cycles.
+        * and ACK mismatches will be reported as ACK interrupts. 
 
 Preliminary, not completely verified, still guessing!
 
