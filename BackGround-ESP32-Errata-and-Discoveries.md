@@ -26,8 +26,9 @@ uint32_t temp = i2c->dev->command[i].val;
 temp =  (temp&0xFFFFFF00) | ((temp & 0xFF)-1);
 i2c->dev->command[i].val = temp;
 ```
- 
-##Preliminary, not completely verified, still guessing!
+     * dummy command can be created using a READ or WRITE command, just set the num_byte = 0.
+
+## Preliminary, not completely verified, still guessing!
 
 * The SM is semi-promiscuous, It monitors the I2C bus and triggers its interrupts as if the transactions were directed at it.
     * When configured as master ctrl.mode=1
