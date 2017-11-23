@@ -14,9 +14,12 @@ Through trial and error some truths have been discovered about the ESP32 v1 chip
         * the master_trans (0x40) will be generated every 9 clock cycles.
         * and ACK mismatches will be reported as ACK interrupts. 
     * If an ACK error is detected (ACK value not what was expected), the ST will terminate the cmd[] queue and send a STOP on the bus. 
-    * a START cannot be proceeded by an END in then cmd[] queue. else the SM will not obey the ctrl.trans_start=1.  after 
-
-Preliminary, not completely verified, still guessing!
+## Unexpected interactions 
+    * COMMAND[] queue
+        * an END command can only be the LAST element of the queue.  All entries after END are not Executed.  AND the END entry must not be changed when the queue is refilled. This means once a END is used, [15] can only be END.
+        * a END cannot be directly preceeded by a START.  If END exists in [15], a START cannot be placed in [14].  If this case is encountered, a prior READ or WRITE must be split to consume the unused position [14].  If this exception is not followed the SM will not execute the ctrl.trans_start=1. A TimeOut IRQ will happen.
+ 
+##Preliminary, not completely verified, still guessing!
 
 * The SM is semi-promiscuous, It monitors the I2C bus and triggers its interrupts as if the transactions were directed at it.
     * When configured as master ctrl.mode=1
