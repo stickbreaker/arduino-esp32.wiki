@@ -18,13 +18,15 @@ Through trial and error some truths have been discovered about the ESP32 v1 chip
 * COMMAND[] queue
     * an END command can only be the LAST element of the queue.  All entries after END are not Executed.  AND the END entry must not be changed when the queue is refilled. This means once an END is used, [15] can only be END.
     * an END cannot be directly preceded by a START.  If END exists in [15], a START cannot be placed in [14].  If this case is encountered, a prior READ or WRITE must be split to consume the unused position [14].  If this exception is not followed an a START is placed in [14], the SM will not execute the ctrl.trans_start=1. A TimeOut IRQ will happen.
-    * Register fields must not be updated with -= +=.```c++
+    * Register fields must not be updated with -= +=.
+```c++
 i2c->dev->command[i].byte_num -= 1; // will change other fields of command[]
 // safe method to decrement byte_num 
 uint32_t temp = i2c->dev->command[i].val;
 temp =  (temp&0xFFFFFF00) | ((temp & 0xFF)-1);
 i2c->dev->command[i].val = temp;
 ```
+* COMMAND[] queue continued
     * A dummy command can be created using a READ or WRITE command, just set the num_byte = 0.
 
 ## Preliminary, not completely verified, still guessing!
