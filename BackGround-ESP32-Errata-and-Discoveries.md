@@ -13,6 +13,8 @@ Through trial and error some truths have been discovered about the ESP32 v1 chip
         * The TimeOut interrupt will trigger repeatedly if another master mal-forms an I2C transaction.  A low going SDA while SCL will be interpreted as a Start, if Timeout clock ticks happen without a SCL pulse, TimeOut is issued.  
         * the master_trans (0x40) will be generated every 9 clock cycles.
         * and ACK mismatches will be reported as ACK interrupts. 
+    * If an ACK error is detected (ACK value not what was expected), the ST will terminate the cmd[] queue and send a STOP on the bus. 
+    * a START cannot be proceeded by an END in then cmd[] queue. else the SM will not obey the ctrl.trans_start=1.  after 
 
 Preliminary, not completely verified, still guessing!
 
