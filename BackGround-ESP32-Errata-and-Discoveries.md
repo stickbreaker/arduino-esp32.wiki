@@ -1,4 +1,4 @@
-#I2C subsystems Enhancement
+# I2C SubSystems Enhancement
 #### This arduino-esp32 fork is dedicated to enhancing the I2C support for the Espressif ESP32.
 21Nov2017
 Through trial and error some truths have been discovered about the ESP32 v1 chip:
