@@ -28,6 +28,16 @@ temp =  (temp&0xFFFFFF00) | ((temp & 0xFF)-1);
 i2c->dev->command[i].val = temp;
 ```
 
+* SCL clock stretching TimeOut
+    * When a slave device stretches(holds low) the SCL signal longer than the programmed timeout (13.1ms) the SM issues a TIMEOUT IRQ.  As long as SCL is held low, every 13.1ms the TimeOut IRQ is reissued.  Once the Slave release SCL the SM increments to the next command in its Queue.  It DOES not continue from where it was in the Queue before the Clock Stretching event.  This is an I2C protocol violation.  The SCL stretch should have just Delayed the execution of the transaction, it is not an ABORT condition.  @lonerzzz discovered this incompatibility, the was using a HTU21D Temperature/Humidity sensor, when he issued a simple `Wire.requestFrom(Sendor,1);` this READ operation failed after the Slave release SCL.  But, it should have succeeded.  He had increased the default 50ms timeout to 3000ms using `Wire.setTimeOut(3000);`.  The actual cmd[] sequence was:
+START
+WRITE 1 CHECK_ACK
+READ 1 send NAK
+STOP
+
+The SM processed the START and the WRITE, the Slave stretched SCL for 127ms.  During the Stretching, the SM generated 9 TimeOUT IRQ's. I believe the SM considered the TimeOut's a failure for the READ command and incremented it's internal cmd pointer to the STOP command.  After the Slave Released SCL the SM then Issued the STOP.  This is a protocol violation.  The SM should not have bypassed the READ command.  The SCL stretch should just have held the SM at the READ command.
+
+
 ## Preliminary, not completely verified, still guessing!
 
 * The SM is semi-promiscuous, It monitors the I2C bus and triggers its interrupts as if the transactions were directed at it.
