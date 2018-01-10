@@ -14,7 +14,7 @@ typedef enum{
   I2C_DATAQUEUE_DELETED,
   I2C_DATAQUEUE_EMPTY,  // no dq elements exist for this handle 
   I2C_DATAQUEUE_RUNNING,  // dq elements for this Task are being handled by ISR
-  I2C_DEVID_INVALID, // I2C device address Invalid see addQueueWriteI2C()
+  I2C_DEV_ID_INVALID, // I2C device address Invalid see addQueueWriteI2C()
 }I2CRESULTS_t
  
 I2C_RESULTS_t OpenI2C(EventGroupHandle_t * taskHandle, uint32_t openMode);
