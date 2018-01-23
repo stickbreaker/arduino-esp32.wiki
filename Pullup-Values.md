@@ -11,6 +11,8 @@ Slightly related, can I ask why you suggested 1mA of drive rather than 3ma?
 
 This webpage: [RC Discharging Circuit Tutorial](http://www.electronics-tutorials.ws/rc/rc_2.html) goes into the mathematics.
 
+Here is a Texas Instruments Application Note [SLVA689 I2C Bus Pullup Calculation](www.ti.com/lit/an/slva689/slva689.pdf) on that goes into how to calculate the minimum and maximum resistance that can be used for pullup values on I2C bus. The drawback of this App Note is that it requires the Bus capacitance to be known. 
+ 
 I2C signals are triggered at the 30%, 70% voltage points along the curve. The formula is an exponential function Vc =Vs * e^(-t/(r * c)) Where Vc is the voltage on the buss, Vs is supply (3.3v), t is time(seconds), r is resistance(ohms), c is capacitance(Farad). You can almost solve this equation, But, that requires to you measure 'c' which is really tough on a digital circuit.
 
 If you start selecting values:
