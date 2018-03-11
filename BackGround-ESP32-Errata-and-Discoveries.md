@@ -1,6 +1,12 @@
+
 # I2C SubSystems Enhancement
 #### This arduino-esp32 fork is dedicated to enhancing the I2C support for the Espressif ESP32.
-21Nov2017
+## Observations 10MAR2018
+* A hardware reset function is available, Now I can recover from a hardware failure on the bus!!  My library can now recover from SCL or SDA being shorted to Ground.  As soon as the short is removed, the next call(endTransmission(), or requestFrom()) will re-init the peripheral and return a `I2C_ERROR_BUSY`error. After this, i2c operations can resume.
+Prior to this discovery, this condition required a power cycle to guarantee recovery. See `\cores\esp32\esp32-hal-i2c.c:i2cInit()` for details.
+* the GPIO pins must be preconfigured before they are attached to the i2c peripheral, else low going glitches will be generated, these glitches are large enough to be confused the i2c peripheral.  It sees these glitches as another master acquiring the bus.  This leads to the **Dreaded** "Bus Busy at initialization" explosion.
+ 
+## Initial discoveries 21NOV2017
 Through trial and error some truths have been discovered about the ESP32 v1 chip:
 
 * The I2C StateMachine(SM) is unforgiving.
