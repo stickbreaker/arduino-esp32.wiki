@@ -11,3 +11,4 @@ My fork is based on a queue driven interrupt model.
 * [MultiMaster Considerations](https://github.com/stickbreaker/arduino-esp32/wiki/Multi-Master-Considerations)
 * [Resistor Pullup Value Considerations](https://github.com/stickbreaker/arduino-esp32/wiki/Pullup-Values)
 * [Signal Glitch and Initialization issues](https://github.com/stickbreaker/arduino-esp32/wiki/Signal-Glitch-and-Initialization)
+* [Slave Mode, Initial Thoughts](https://github.com/stickbreaker/arduino-esp32/wiki/Slave-Mode)
