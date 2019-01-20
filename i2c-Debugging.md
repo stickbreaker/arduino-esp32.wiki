@@ -4,6 +4,7 @@ With the release of Arduino-ESP32 V1.0.0 the I2C subsystem contains code to exha
 * Basic debugging can be enable by setting the *CORE DEBUG LEVEL* at or above *ERROR*. All errors will be directed the the *DEBUG OUTPUT* normally connected to `Serial()`.  
 * Enhanced debugging can be used to generate specified information at specific positions during the i2c communication sequence. Increase *CORE DEBUG LEVEL* to ***DEBUG***
 
+## Enable Debug Buffer
 The Enhanced debug features are enabled by uncommenting the `\\#define ENABLE_I2C_DEBUG_BUFFER` at line 45 of `esp32-hal-i2c.c`.
 ```c++ 
 //#define ENABLE_I2C_DEBUG_BUFFER
