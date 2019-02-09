@@ -6,10 +6,12 @@ An additional issue with the Main Branch is that it does not correctly initializ
 The incorrect GPIO attach sequence created a negative going signal glitch on SCL and SDA when the GPIO pins are attached to the peripheral (fig.1).
 
 [[/images/ESP32DE_17.jpg|fig. 1 Original Glitch]]
+(fig. 1 Original Glitch)
 
 Thanks to work by @ESP32DE, I have found what I believe to be the correct sequence of both GPIO configuration and peripheral initialization(fig.2).
 
 [[/images/ESP32DE_18.jpg|fig. 2 After Correct Sequence]]
+(fig. 2 After Correct Sequence)
 
 ### Second:
 The incorrect initialization of the peripheral does not reset the hardware.  If the hardware was in a `BUS_BUSY` state, usually because the peripheral interpreted the "attachment" glitches as another MASTER i2c transacting the bus, the initialization did not clear the incorrect state.  The original initialization assumed (ass you me) that the hardware had already been reset before it was initialized.  This assumption has been proven false.
