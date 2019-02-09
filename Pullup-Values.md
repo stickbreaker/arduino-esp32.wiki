@@ -39,11 +39,13 @@ I have quite a bit of reading to do to get these 40 devices working...
 ### @stickbreaker
 If you are going to attach 40 devices to the bus, you will need to actually review(measure) the signals. You can use a 'scope to calculate 'c' from the curve.
 #### I2C SCL and SDA 100khz with 2.4k pullup ~ 1nF of bus capacitance 
-![I2C Signal Trace](https://user-images.githubusercontent.com/2858309/33962739-c1788b48-e00f-11e7-863e-4f78be0f72f3.jpg)
+[[/images/pullup1.jpg|I2C Signal Trace]]
+
 #### I2C SCL and SDA 100khz Using 5 tau timing to calculate bus capacitance.
 The following image show a 1.3us rise time of the SDA pulse as measured from 0V to aproximately 3.3V.  The vertical cursors at 6.2us and 7.5us mark the '5tau' portion of the R/C decay curve. This 1.3us delta equates to a bus capacitance of 104pf. 
  Orange is SDA, Blue is SCL.
-![I2C R/C decay measured](https://user-images.githubusercontent.com/2858309/33963590-b0e5a3f8-e012-11e7-8e92-e9e8bc268f32.jpg)
+[[/images/pullup2.jpg|I2C R/C decay measured]]
+
 You can see the exponential decay on the rising edge, Those overshoots and ringing are cause by my 12" unterminated flying end of the cable. you can see the cross talk at every negative edge. Based on the 5tau infinity assumption, the 5tau is about 1.3us. currently I have 2.48k of resistance on the bus so 1.3us = 5(2480 * c), therefore c = 104pf
 
 Chuck.
