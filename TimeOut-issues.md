@@ -2,7 +2,7 @@ Feb 8, 2019
    I finally have a I2C slave device that uses SCL stretching for sampling synchronization.  The [Sensirion SHT25 Temperature/Humidity sensor](https://www.sensirion.com/en/environmental-sensors/humidity-sensors/humidity-temperature-sensor-sht2x-digital-i2c-accurate/) has two operation modes: 
 * Hold Master
 * No Hold Master
-[[/images/SHT25_cmds.jpg]]
+[[/images/SHT25_cmds.jpg|this is a test]]
 
 The "Hold Master" commands are the SCL stretching commands.  These commands are a two part operation, first the sample command is given with a Write command then a Read operation is started.  The slave ACK's its ID then holds SCL low until the sample is acquired, It then starts outputting the first bit of the sampled value, then releases the SCL.  This a valid I2C protocol sequence.   
 
